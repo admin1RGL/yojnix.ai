@@ -127,7 +127,7 @@ export function inviteEmail(
         <tr><td style="padding:0 28px 36px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row(
             t.line,
-            'Work email',
+            'Email',
             `<a href="${mailto}" style="color:${t.link};">${safeEmail}</a>`,
           )}${row(t.line, 'Industrial estate or city', escapeHtml(place))}${row(t.line, 'Received', received)}
           </table>
@@ -146,7 +146,7 @@ export function inviteEmail(
 
   const text = `New invite request
 
-Work email: ${email}
+Email: ${email}
 Industrial estate or city: ${place}
 Received: ${received}
 

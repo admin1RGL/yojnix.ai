@@ -8,7 +8,7 @@ const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 const ESTATES = ['IMT Manesar', 'Sahibabad', 'Bhiwadi', 'Noida', 'Chakan, Pune', 'Sriperumbudur']
 const LONGEST_ESTATE = ESTATES.reduce((a, b) => (b.length > a.length ? b : a))
 
-const EMAIL_ERROR = 'Please enter your work email, like name@company.com.'
+const EMAIL_ERROR = 'Please enter a valid email, like name@example.com.'
 const SEND_ERROR =
   'Sorry, that did not go through. Please try again or write to admin@yojnix.ai.'
 
@@ -80,14 +80,14 @@ export default function InviteForm() {
             className="flex min-w-0 flex-[1_1_380px] flex-col gap-3"
           >
             <label htmlFor="email" className={labelClass}>
-              Work email
+              Email
             </label>
             <input
               ref={emailRef}
               id="email"
               type="email"
               autoComplete="email"
-              placeholder="you@company.com"
+              placeholder="you@example.com"
               value={email}
               onChange={(event) => {
                 setEmail(event.target.value)

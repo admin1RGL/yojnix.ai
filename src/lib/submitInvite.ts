@@ -14,7 +14,7 @@ const SUBJECT = 'Yojnix pilot invite request'
 export async function submitInvite({ email, estate, website }: InviteRequest): Promise<void> {
   const endpoint = import.meta.env.VITE_FORM_ENDPOINT
   if (!endpoint) {
-    const body = `Work email: ${email}\nIndustrial estate or city: ${estate}\n\nPlease consider my plant for the 2027 pilot.`
+    const body = `Email: ${email}\nIndustrial estate or city: ${estate}\n\nPlease consider my plant for the 2027 pilot.`
     window.location.href = `mailto:admin@yojnix.ai?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(body)}`
     return
   }
