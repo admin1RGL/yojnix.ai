@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Becomes true the first time the element scrolls into view, then stays true. */
-export function useInView<T extends Element>() {
+export function useInView<T extends Element>(threshold: number) {
   const ref = useRef<T>(null)
   const [inView, setInView] = useState(false)
 
@@ -15,11 +15,11 @@ export function useInView<T extends Element>() {
           observer.disconnect()
         }
       },
-      { threshold: 0.1 },
+      { threshold },
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [threshold])
 
   return { ref, inView }
 }

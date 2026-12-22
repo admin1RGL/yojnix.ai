@@ -3,12 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    line-height: normal;
+  }
+
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-cream font-sans text-ink;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-[3px] outline-navy;
+    @apply outline outline-[3px] outline-offset-[3px] outline-navy;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -19,15 +23,37 @@
 }
 
 @layer components {
+  /* 1200px of content plus the side padding. */
   .container-page {
     @apply mx-auto w-full max-w-[1248px] px-6;
   }
 
   .eyebrow {
-    @apply text-xs uppercase tracking-eyebrow;
+    @apply text-[14px] font-semibold uppercase tracking-eyebrow text-eyebrow;
+  }
+
+  .heading {
+    @apply font-serif text-[52px] font-bold leading-[1.05] phone:text-[38px];
   }
 
   .pill {
-    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-[13px] font-semibold leading-none transition-colors;
+    @apply inline-block rounded-full font-semibold transition-colors;
+  }
+
+  /* The slider's thumb can only be styled through pseudo-elements. */
+  .spend {
+    @apply mb-1.5 mt-[18px] block h-2.5 w-full appearance-none rounded-full bg-line outline-none;
+  }
+
+  .spend::-webkit-slider-thumb {
+    @apply h-[30px] w-[30px] cursor-pointer appearance-none rounded-full border-4 border-solid border-marigold bg-navy;
+  }
+
+  .spend::-moz-range-thumb {
+    @apply h-[30px] w-[30px] cursor-pointer rounded-full border-4 border-solid border-marigold bg-navy;
+  }
+
+  .spend:focus-visible {
+    box-shadow: 0 0 0 3px theme('colors.forest');
   }
 }

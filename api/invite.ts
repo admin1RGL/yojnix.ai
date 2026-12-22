@@ -2,7 +2,7 @@ import { inviteEmail } from './_inviteEmail.js'
 
 /**
  * POST /api/invite: emails an invite request through Resend.
- * Runs as a Vercel Function in production and through vite.config.ts in development.
+ * Runs as a Vercel Function, through server.js on a Node host, and through vite.config.ts in development.
  * The API key stays on the server and never reaches the browser.
  */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -23,7 +23,7 @@ export async function POST(request: Request): Promise<Response> {
   if (data.website) return reply(200, { ok: true })
 
   const email = String(data.email ?? '').trim()
-  const location = String(data.location ?? '').trim().slice(0, 200)
+  const estate = String(data.estate ?? '').trim().slice(0, 200)
   if (email.length > 254 || !EMAIL_PATTERN.test(email)) {
     return reply(400, { ok: false, error: 'invalid_email' })
   }
@@ -46,7 +46,7 @@ export async function POST(request: Request): Promise<Response> {
         from: INVITE_FROM,
         to: INVITE_TO,
         reply_to: email,
-        ...inviteEmail({ email, location, receivedAt: new Date() }),
+        ...inviteEmail({ email, estate, receivedAt: new Date() }),
       }),
     })
     if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`)

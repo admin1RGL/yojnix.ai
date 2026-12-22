@@ -5,7 +5,7 @@
  */
 interface InviteDetails {
   email: string
-  location: string
+  estate: string
   receivedAt: Date
 }
 
@@ -84,7 +84,7 @@ const row = (line: string, label: string, valueHtml: string) => `
           </tr>`
 
 export function inviteEmail(
-  { email, location, receivedAt }: InviteDetails,
+  { email, estate, receivedAt }: InviteDetails,
   t: Theme = themes[ACTIVE_THEME],
 ) {
   const received = `${new Intl.DateTimeFormat('en-IN', {
@@ -92,7 +92,7 @@ export function inviteEmail(
     timeStyle: 'short',
     timeZone: 'Asia/Kolkata',
   }).format(receivedAt)} IST`
-  const place = location || 'Not given'
+  const place = estate || 'Not given'
   const safeEmail = escapeHtml(email)
   const mailto = escapeHtml(
     `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Your Yojnix™ invite request')}`,

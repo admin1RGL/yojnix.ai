@@ -34,4 +34,8 @@ function inviteApi(): Plugin {
   }
 }
 
-export default defineConfig({ plugins: [react(), inviteApi()] })
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [react(), inviteApi()],
+  // The server bundle (see `npm run build`) doesn't need the images.
+  build: { copyPublicDir: !isSsrBuild },
+}))

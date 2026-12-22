@@ -1,64 +1,69 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { submitInvite } from '../lib/submitInvite'
+import { whatsappUrl } from '../lib/whatsapp'
+import InviteThanks from './InviteThanks'
+import WhatsAppIcon from './WhatsAppIcon'
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+const ESTATES = ['IMT Manesar', 'Sahibabad', 'Bhiwadi', 'Noida', 'Chakan, Pune', 'Sriperumbudur']
 
+const EMAIL_ERROR = 'Please enter your work email, like name@company.com.'
+const SEND_ERROR =
+  'Sorry, that did not go through. Please try again or write to admin@yojnix.ai.'
+
+const labelClass = 'text-[14px] font-semibold text-white'
 const inputClass =
-  'mt-2 block w-full rounded-full border-0 bg-white px-5 py-3 text-base text-ink placeholder:text-label focus-visible:outline-marigold sm:text-sm'
+  'w-full rounded-full bg-white px-[18px] py-[15px] text-[16px] text-ink placeholder:text-[#757575] focus-visible:outline-marigold'
 
 type Status = 'idle' | 'sending' | 'done'
 
 export default function InviteForm() {
   const [status, setStatus] = useState<Status>('idle')
-  const [emailError, setEmailError] = useState('')
-  const [sendError, setSendError] = useState('')
+  const [email, setEmail] = useState('')
+  const [estate, setEstate] = useState('')
+  const [error, setError] = useState('')
   const emailRef = useRef<HTMLInputElement>(null)
-  const thanksRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (status === 'done') thanksRef.current?.focus()
-  }, [status])
+  const trimmedEmail = email.trim()
+  const trimmedEstate = estate.trim()
+  const emailInvalid = error === EMAIL_ERROR
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (status === 'sending') return
+    const website = String(new FormData(event.currentTarget).get('website') ?? '')
 
-    const form = new FormData(event.currentTarget)
-    const email = String(form.get('email') ?? '').trim()
-    const location = String(form.get('location') ?? '').trim()
-    const website = String(form.get('website') ?? '')
-
-    setSendError('')
-    if (!EMAIL_PATTERN.test(email)) {
-      setEmailError('Please enter a valid work email.')
+    if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      setError(EMAIL_ERROR)
       emailRef.current?.focus()
       return
     }
 
-    setEmailError('')
+    setError('')
     setStatus('sending')
     try {
-      await submitInvite({ email, location, website })
+      await submitInvite({ email: trimmedEmail, estate: trimmedEstate, website })
       setStatus('done')
     } catch (err) {
       console.error(err)
       setStatus('idle')
-      setSendError('Something went wrong. Please try again, or write to admin@yojnix.ai.')
+      setError(SEND_ERROR)
     }
   }
 
   return (
-    <section id="invite" className="bg-forest py-16 md:py-20" aria-labelledby="invite-heading">
-      <div className="container-page grid items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-24">
-        <div>
+    <section id="invite" className="bg-forest text-white" aria-labelledby="invite-heading">
+      <div className="container-page flex flex-wrap items-center gap-12 py-24">
+        <div className="min-w-0 flex-[1_1_520px]">
           <h2
             id="invite-heading"
-            className="font-serif text-4xl font-medium leading-[1.08] text-white lg:text-[44px]"
+            className="heading text-[64px] leading-none phone:text-[38px]"
           >
-            <span className="block">We’re not saying how. </span>
-            <span className="block text-marigold">Not yet.</span>
+            We're not saying how.
+            <br />
+            <span className="text-marigold">Not yet.</span>
           </h2>
-          <p className="mt-6 max-w-[480px] text-base leading-relaxed text-cream/85">
+          <p className="mt-6 max-w-[520px] text-[19px] leading-[1.6] text-mist">
             In 2027, a handful of manufacturers in one industrial estate will try it first. They will
             see the results before anyone else, and help shape what comes next. Should your plant be
             one of them?
@@ -66,49 +71,61 @@ export default function InviteForm() {
         </div>
 
         {status === 'done' ? (
-          <div ref={thanksRef} tabIndex={-1} role="status" className="w-full max-w-[480px] outline-none md:justify-self-end">
-            <p className="font-serif text-[32px] font-medium leading-tight text-marigold">
-              Thank you.
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-cream/85">
-              We have your request, and we’ll write to you about the pilot.
-            </p>
-          </div>
+          <InviteThanks email={trimmedEmail} estate={trimmedEstate} />
         ) : (
-          <form onSubmit={onSubmit} noValidate className="w-full max-w-[480px] md:justify-self-end">
-            <label htmlFor="email" className="block text-[13px] font-semibold text-white">
+          <form
+            onSubmit={onSubmit}
+            noValidate
+            className="flex min-w-0 flex-[1_1_380px] flex-col gap-3"
+          >
+            <label htmlFor="email" className={labelClass}>
               Work email
             </label>
             <input
               ref={emailRef}
               id="email"
-              name="email"
               type="email"
               autoComplete="email"
-              required
               placeholder="you@company.com"
-              aria-invalid={emailError !== ''}
-              aria-describedby={emailError ? 'email-error' : undefined}
-              onChange={() => setEmailError('')}
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value)
+                setError('')
+              }}
+              aria-invalid={emailInvalid}
+              aria-describedby={emailInvalid ? 'invite-error' : undefined}
               className={inputClass}
             />
-            {emailError && (
-              <p id="email-error" role="alert" className="mt-2 text-[13px] text-marigold">
-                {emailError}
-              </p>
-            )}
 
-            <label htmlFor="location" className="mt-5 block text-[13px] font-semibold text-white">
+            <label htmlFor="estate" className={labelClass}>
               Industrial estate or city
             </label>
+            <div role="group" aria-label="Choose an industrial estate" className="flex flex-wrap gap-2">
+              {ESTATES.map((name) => {
+                const pressed = trimmedEstate === name
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={pressed}
+                    onClick={() => setEstate(pressed ? '' : name)}
+                    className="min-h-[40px] rounded-full border border-white/60 px-3.5 py-[9px] text-[14px] font-medium text-white focus-visible:outline-offset-2 focus-visible:outline-marigold aria-pressed:border-marigold aria-pressed:bg-marigold aria-pressed:text-navy"
+                  >
+                    {name}
+                  </button>
+                )
+              })}
+            </div>
             <input
-              id="location"
-              name="location"
+              id="estate"
               type="text"
-              placeholder="e.g. IMT Manesar"
+              placeholder="Or type your estate or city"
+              value={estate}
+              onChange={(event) => setEstate(event.target.value)}
               className={inputClass}
             />
 
+            {/* Honeypot: see submitInvite.ts. */}
             <input
               name="website"
               type="text"
@@ -118,21 +135,40 @@ export default function InviteForm() {
               className="hidden"
             />
 
+            {error && (
+              <p id="invite-error" role="alert" className="text-[14px] font-semibold text-white">
+                {error}
+              </p>
+            )}
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="pill mt-6 w-full bg-marigold py-4 text-ink hover:bg-marigold/90 focus-visible:outline-white disabled:opacity-70"
+              className="pill bg-marigold px-6 py-[15px] text-[16px] text-navy focus-visible:outline-white"
             >
               {status === 'sending' ? 'Sending…' : 'Request an invite'}
             </button>
-            {sendError && (
-              <p role="alert" className="mt-3 text-[13px] text-marigold">
-                {sendError}
+            {trimmedEstate && (
+              <p className="mt-0.5 break-words text-[16px] font-semibold text-marigold">
+                Be among the first plants in {trimmedEstate}.
               </p>
             )}
-            <p className="mt-4 text-xs leading-normal text-cream/70">
+            <p className="mt-1 text-[13px] text-mist">
               We will write only about the pilot, and never share your email.
             </p>
+            {whatsappUrl && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-3">
+                <span className="text-[14px] text-mist">Prefer WhatsApp?</span>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full border border-white/70 px-[22px] py-3.5 text-[16px] font-semibold text-white hover:bg-white/[.12] focus-visible:outline-marigold"
+                >
+                  <WhatsAppIcon />
+                  Message us on WhatsApp
+                </a>
+              </div>
+            )}
           </form>
         )}
       </div>
