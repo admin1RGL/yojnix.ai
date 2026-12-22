@@ -10,11 +10,6 @@ export default function Footer() {
           admin@yojnix.ai
         </a>
       </p>
-      <p className="basis-full text-[15px] font-semibold">
-        <a href="/yojnix-treds.pdf" className="text-navy underline">
-          For partners and investors: how Yojnix gets suppliers paid in days (PDF) →
-        </a>
-      </p>
       <p className="basis-full text-[13px] leading-[1.6]">
         Privacy: we use your email only to contact you about the Yojnix pilot. We never sell or share
         it. Write to admin@yojnix.ai and we will delete it.
