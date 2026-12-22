@@ -6,6 +6,7 @@ import WhatsAppIcon from './WhatsAppIcon'
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 const ESTATES = ['IMT Manesar', 'Sahibabad', 'Bhiwadi', 'Noida', 'Chakan, Pune', 'Sriperumbudur']
+const LONGEST_ESTATE = ESTATES.reduce((a, b) => (b.length > a.length ? b : a))
 
 const EMAIL_ERROR = 'Please enter your work email, like name@company.com.'
 const SEND_ERROR =
@@ -147,11 +148,17 @@ export default function InviteForm() {
             >
               {status === 'sending' ? 'Sending…' : 'Request an invite'}
             </button>
-            {trimmedEstate && (
-              <p className="mt-0.5 break-words text-[16px] font-semibold text-marigold">
-                Be among the first plants in {trimmedEstate}.
+            {/* The hidden copy holds the line's space, so choosing an estate does not shift the form. */}
+            <div className="mt-0.5 grid grid-cols-1 break-words text-[16px] font-semibold text-marigold">
+              <p aria-hidden="true" className="invisible col-start-1 row-start-1">
+                Be among the first plants in {LONGEST_ESTATE}.
               </p>
-            )}
+              {trimmedEstate && (
+                <p className="col-start-1 row-start-1 min-w-0">
+                  Be among the first plants in {trimmedEstate}.
+                </p>
+              )}
+            </div>
             <p className="mt-1 text-[13px] text-mist">
               We will write only about the pilot, and never share your email.
             </p>
