@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="A Kolam: thirteen dots joined by looping lines into one pattern">
+<style>
+.l{stroke-dasharray:1}
+@media (prefers-reduced-motion:no-preference){
+.l{animation:draw 1.5s ease-in-out both}
+.a{animation-delay:.2s}.b{animation-delay:1.2s}.c{animation-delay:2.2s}.d{animation-delay:3.2s}
+}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+</style>
+<rect width="240" height="240" rx="12" fill="#A33F1C"/>
+<g transform="translate(12 12) scale(.9)">
+<g fill="none" stroke="#F3E7D3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect pathLength="1" class="l a" x="56.5" y="56.5" width="127" height="127" rx="26" transform="rotate(45 120 120)"/>
+<path pathLength="1" class="l b" d="M120 52 Q120 120 188 120 Q120 120 120 188 Q120 120 52 120 Q120 120 120 52"/>
+<circle pathLength="1" class="l c" cx="120" cy="52" r="12"/>
+<circle pathLength="1" class="l c" cx="86" cy="86" r="12"/>
+<circle pathLength="1" class="l c" cx="154" cy="86" r="12"/>
+<circle pathLength="1" class="l c" cx="52" cy="120" r="12"/>
+<circle pathLength="1" class="l c" cx="188" cy="120" r="12"/>
+<circle pathLength="1" class="l c" cx="86" cy="154" r="12"/>
+<circle pathLength="1" class="l c" cx="154" cy="154" r="12"/>
+<circle pathLength="1" class="l c" cx="120" cy="188" r="12"/>
+<path pathLength="1" class="l d" d="M120 41 C98 22 106 8 120 8 C134 8 142 22 120 41"/>
+<path pathLength="1" class="l d" d="M199 120 C218 98 232 106 232 120 C232 134 218 142 199 120"/>
+<path pathLength="1" class="l d" d="M120 199 C142 218 134 232 120 232 C106 232 98 218 120 199"/>
+<path pathLength="1" class="l d" d="M41 120 C22 142 8 134 8 120 C8 106 22 98 41 120"/>
+</g>
+<g fill="#F2C84F">
+<circle cx="120" cy="52" r="4"/>
+<circle cx="86" cy="86" r="4"/>
+<circle cx="120" cy="86" r="4"/>
+<circle cx="154" cy="86" r="4"/>
+<circle cx="52" cy="120" r="4"/>
+<circle cx="86" cy="120" r="4"/>
+<circle cx="120" cy="120" r="4"/>
+<circle cx="154" cy="120" r="4"/>
+<circle cx="188" cy="120" r="4"/>
+<circle cx="86" cy="154" r="4"/>
+<circle cx="120" cy="154" r="4"/>
+<circle cx="154" cy="154" r="4"/>
+<circle cx="120" cy="188" r="4"/>
+</g>
+</g>
+</svg>
