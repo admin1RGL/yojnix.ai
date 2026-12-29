@@ -25,8 +25,8 @@ export default function FounderLetter() {
           <div className="mt-6 flex flex-col gap-4 text-[18px] leading-[1.7] text-body">
             <p className="font-semibold text-ink">Dear Leader,</p>
             <p>
-              Across nearly three decades in Indian procurement—spanning packaging, FMCG, and direct
-              materials—one pattern has stood out: even the most disciplined operations can only
+              Across nearly three decades in Indian procurement, spanning packaging, FMCG, and direct
+              materials, one pattern has stood out: even the most disciplined operations can only
               negotiate within the market depth available to them.
             </p>
             <p>
@@ -34,9 +34,9 @@ export default function FounderLetter() {
               forming a larger whole without losing their own line.
             </p>
             <p>
-              Yojnix™ is the quiet architecture I wish I had—AI-assisted discovery with hard
-              boundaries, keeping every bid and decision yours. I won’t share the mechanics here,
-              but if you want a private briefing, I’d welcome the conversation.
+              Yojnix™ is the quiet architecture I wish I had, pairing AI-assisted discovery with
+              hard boundaries so every bid and decision stays yours. I won’t share the mechanics
+              here, but if you want a private briefing, I’d welcome the conversation.
             </p>
           </div>
 
