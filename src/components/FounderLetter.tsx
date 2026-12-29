@@ -25,8 +25,9 @@ export default function FounderLetter() {
           <div className="mt-6 flex flex-col gap-4 text-[18px] leading-[1.7] text-body">
             <p className="font-semibold text-ink">Dear Leader,</p>
             <p>
-              Across nearly three decades in Indian factory procurement, I have seen disciplined
-              plants overpay simply by standing alone.
+              Across nearly three decades in Indian procurement—spanning packaging, FMCG, and direct
+              materials—one pattern has stood out: even the most disciplined operations can only
+              negotiate within the market depth available to them.
             </p>
             <p>
               A Warli circle, a Kolam, a Lippan wall: many independent marks, placed with care,
