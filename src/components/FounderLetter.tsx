@@ -23,27 +23,24 @@ export default function FounderLetter() {
           </h2>
 
           <div className="mt-6 flex flex-col gap-4 text-[18px] leading-[1.7] text-body">
-            <p className="font-semibold text-ink">Dear plant head,</p>
+            <p className="font-semibold text-ink">Dear Leader,</p>
             <p>
-              I have spent nearly three decades in procurement for Indian factories. Along the way
-              I have seen how often small and mid-sized plants pay more for everyday items, not for
-              lack of effort, but simply because each one buys on its own.
+              Across nearly three decades in Indian factory procurement, I have seen disciplined
+              plants overpay simply by standing alone.
             </p>
             <p>
-              Our art forms know better. A Warli circle, a Kolam at the doorstep, a Lippan wall: none
-              of them is one big piece. Each is many small ones, placed with care, that become
-              something larger together.
+              A Warli circle, a Kolam, a Lippan wall: many independent marks, placed with care,
+              forming a larger whole without losing their own line.
             </p>
             <p>
-              Yojnix™ is what I wish I had through all those years. I won't tell you everything yet.
-              But if you run a plant and you're tired of small-order prices, I would like to meet
-              you.
+              Yojnix™ is the quiet architecture I wish I had—AI-assisted discovery with hard
+              boundaries, keeping every bid and decision yours. I won’t share the mechanics here,
+              but if you want a private briefing, I’d welcome the conversation.
             </p>
           </div>
 
-          <p className="mt-6 text-[18px] text-body">With warm regards,</p>
-          <p className="mt-0.5 font-script text-[68px] leading-[1.1] text-navy" aria-hidden="true">
-            Sachin Sharma
+          <p className="mt-6 font-script text-[68px] leading-[1.1] text-navy" aria-hidden="true">
+            — Sachin
           </p>
           <p className="text-[15px] text-muted">
             <strong className="font-bold text-ink">Sachin Sharma</strong> · Founder, Yojnix™
