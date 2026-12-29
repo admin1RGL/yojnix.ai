@@ -10,13 +10,13 @@ export default function Hero() {
       <div className="min-w-0 flex-[1_1_560px]">
         <p className="eyebrow mb-6">Coming in 2027 · By invitation</p>
         <h1 className="font-serif text-[84px] font-bold leading-[0.98] tracking-[-0.01em] text-rust phone:text-[52px]">
-          Some traditions are worth keeping.
+          Autonomous Markets.
           <br />
-          Some aren't.
+          Sovereign Scale.
         </h1>
         <p className="mt-8 max-w-[540px] text-[21px] leading-[1.6] text-body">
-          Our art forms have lasted centuries. So have the ways our factories buy. We're keeping
-          only one of them.
+          Inside Yojnix™: an early look at how independent factories uncover sharper pricing without
+          surrendering autonomy.
         </p>
         <InviteButton variant="solid" className="mt-9" />
       </div>
